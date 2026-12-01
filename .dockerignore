@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+npm-debug.log*
+coverage
+.vscode
+.env
+.env.*
+!.env.example
+data/*.db
+__pycache__
