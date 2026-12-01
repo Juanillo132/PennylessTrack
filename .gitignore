@@ -43,3 +43,6 @@ Thumbs.db
 # Editores
 .vscode/
 .idea/
+
+# Base de datos local (SQLite)
+data/*.db
