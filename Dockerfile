@@ -8,7 +8,7 @@ RUN npm run build
 FROM node:20-alpine
 
 ENV NODE_ENV=production \
-    PORT=3999
+    PORT=3000
 
 WORKDIR /app
 
