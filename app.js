@@ -1,16 +1,23 @@
-// app.js — punto de entrada de PennyLessTrack (esqueleto andante)
 const express = require('express');
-
-const VERSION = '0.1';
+const path = require('path');
+const { version: FULL_VERSION } = require('./package.json');
+const VERSION = FULL_VERSION.split('.').slice(0, 2).join('.');
 
 const app = express();
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.status(200).json({ status: 'ok' });
 });
 
 app.get('/version', (req, res) => {
   res.json({ version: VERSION });
+});
+
+// Servir la build de React (debe ir DESPUÉS de /health y /version)
+const dist = path.join(__dirname, 'client', 'dist');
+app.use(express.static(dist));
+app.use((req, res) => {
+  res.sendFile(path.join(dist, 'index.html'));
 });
 
 // Solo arranca el servidor si se ejecuta directamente (node app.js),

@@ -1,3 +1,10 @@
+FROM node:20-alpine AS build
+WORKDIR /client
+COPY client/package*.json ./
+RUN npm ci
+COPY client/ ./
+RUN npm run build
+
 FROM node:20-alpine
 
 ENV NODE_ENV=production \
@@ -6,10 +13,10 @@ ENV NODE_ENV=production \
 WORKDIR /app
 
 COPY package*.json ./
-
 RUN npm ci --omit=dev
 
 COPY app.js ./
+COPY --from=build /client/dist ./client/dist
 
 EXPOSE 3000
 
